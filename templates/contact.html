@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - My Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .contact-header::before {
+        content: '';
+        position: absolute;
+        bottom: -50%;
+        right: -50%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    
+    .contact-header h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .contact-header p {
+        font-size: 1.3rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .contact-section {
+        padding: 100px 0;
+    }
+    
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+    }
+    
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .contact-intro h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--dark-text);
+    }
+    
+    .contact-intro p {
+        color: var(--gray-text);
+        line-height: 1.9;
+        margin-bottom: 0;
+        font-size: 1.05rem;
+    }
+    
+    .contact-item {
+        display: flex;
+        gap: 1.5rem;
+        padding: 1.75rem;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        border-radius: 10px;
+        border-left: 4px solid var(--primary-color);
+        transition: var(--transition);
+    }
+    
+    .contact-item:hover {
+        transform: translateX(8px);
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    }
+    
+    .contact-item i {
+        font-size: 1.8rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        min-width: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .contact-item div h4 {
+        margin-bottom: 0.5rem;
+        color: var(--dark-text);
+        font-weight: 600;
+    }
+    
+    .contact-item div p {
+        margin: 0;
+        color: var(--gray-text);
+        font-size: 0.95rem;
+    }
+    
+    .contact-item a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+    
+    .contact-item a:hover {
+        color: var(--secondary-color);
+        text-decoration: underline;
+    }
+    
+    .form-section {
+        background: white;
+        padding: 3rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+    }
+    
+    .form-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--dark-text);
+    }
+    
+    .form-subtitle {
+        color: var(--gray-text);
+        margin-bottom: 2rem;
+        font-size: 1rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.75rem;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+        color: var(--dark-text);
+        font-size: 0.95rem;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+        background: white;
+        color: var(--dark-text);
+        transition: var(--transition);
+    }
+    
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+        color: #a0aec0;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        background: white;
+    }
+    
+    .form-group textarea {
+        resize: vertical;
+        min-height: 150px;
+    }
+    
+    .submit-btn {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition);
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        color: white;
+    }
+    
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+    
+    @media (max-width: 768px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .form-section {
+            padding: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="contact-header">
+    <div class="container">
+        <h1>Get In Touch</h1>
+        <p>I'd love to hear from you. Let's start a conversation!</p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-container">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <div class="contact-intro">
+                    <h3>Let's Connect</h3>
+                    <p>Feel free to reach out through any of these channels. I'm always happy to discuss new projects and opportunities.</p>
+                </div>
+                
+                {% if about %}
+                    {% if about.email %}
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>
+                                <a href="mailto:{{ about.email }}">{{ about.email }}</a>
+                            </p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if about.phone %}
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>{{ about.phone }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if about.location %}
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>{{ about.location }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if about.github %}
+                    <div class="contact-item">
+                        <i class="fab fa-github"></i>
+                        <div>
+                            <h4>GitHub</h4>
+                            <p>
+                                <a href="{{ about.github }}" target="_blank" rel="noopener noreferrer">Visit my GitHub</a>
+                            </p>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+            
+            <!-- Contact Form -->
+            <div>
+                <div class="form-section">
+                    <h3 class="form-title">Send a Message</h3>
+                    <p class="form-subtitle">I typically respond within 24 hours.</p>
+                    
+                    <form method="POST" action="{% url 'contact' %}">
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                            <label for="name">Your Name <span style="color: #e53e3e;">*</span></label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address <span style="color: #e53e3e;">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject <span style="color: #e53e3e;">*</span></label>
+                            <input type="text" id="subject" name="subject" required placeholder="Project Inquiry">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message <span style="color: #e53e3e;">*</span></label>
+                            <textarea id="message" name="message" required placeholder="Tell me about your project or question..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

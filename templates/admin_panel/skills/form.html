@@ -1,0 +1,115 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}{% if skill %}Edit{% else %}Add{% endif %} Skill - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-star"></i>
+        {% if skill %}Edit Skill{% else %}Add New Skill{% endif %}
+    </h1>
+</div>
+
+<div class="admin-card" style="max-width: 600px;">
+    <form method="POST" style="display: grid; gap: 20px;">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="name">Skill Name *</label>
+            <input type="text" id="name" name="name" value="{{ skill.name }}" required placeholder="e.g., Python, JavaScript, etc.">
+            {% if form.name.errors %}
+                <span class="error-message">{{ form.name.errors.0 }}</span>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Programming Languages" {% if skill.category == 'Programming Languages' %}selected{% endif %}>Programming Languages</option>
+                <option value="Web Development" {% if skill.category == 'Web Development' %}selected{% endif %}>Web Development</option>
+                <option value="Frontend" {% if skill.category == 'Frontend' %}selected{% endif %}>Frontend</option>
+                <option value="Backend" {% if skill.category == 'Backend' %}selected{% endif %}>Backend</option>
+                <option value="Databases" {% if skill.category == 'Databases' %}selected{% endif %}>Databases</option>
+                <option value="Tools & Frameworks" {% if skill.category == 'Tools & Frameworks' %}selected{% endif %}>Tools & Frameworks</option>
+                <option value="DevOps" {% if skill.category == 'DevOps' %}selected{% endif %}>DevOps</option>
+                <option value="Other" {% if skill.category == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+            {% if form.category.errors %}
+                <span class="error-message">{{ form.category.errors.0 }}</span>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="proficiency">Proficiency Level *</label>
+            <select id="proficiency" name="proficiency" required>
+                <option value="">Select proficiency level</option>
+                <option value="1" {% if skill.proficiency == 1 %}selected{% endif %}>
+                    <i class="fas fa-star"></i> Beginner (1/4)
+                </option>
+                <option value="2" {% if skill.proficiency == 2 %}selected{% endif %}>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i> Intermediate (2/4)
+                </option>
+                <option value="3" {% if skill.proficiency == 3 %}selected{% endif %}>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Advanced (3/4)
+                </option>
+                <option value="4" {% if skill.proficiency == 4 %}selected{% endif %}>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Expert (4/4)
+                </option>
+            </select>
+            {% if form.proficiency.errors %}
+                <span class="error-message">{{ form.proficiency.errors.0 }}</span>
+            {% endif %}
+        </div>
+
+        <!-- Proficiency Preview -->
+        <div class="form-group">
+            <label>Proficiency Preview</label>
+            <div style="margin-top: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div id="proficiency-bar" style="background: #e5e7eb; border-radius: 4px; overflow: hidden; width: 200px; height: 24px; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);">
+                        <div style="background: #667eea; height: 100%; width: 25%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">25%</div>
+                    </div>
+                    <span id="proficiency-label" style="font-size: 14px; font-weight: 500; color: #4a5568;">Beginner</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div style="display: flex; gap: 10px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> {% if skill %}Update{% else %}Create{% endif %} Skill
+            </button>
+            <a href="{% url 'admin:skill_list' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+    const proficiencySelect = document.getElementById('proficiency');
+    const proficiencyBar = document.getElementById('proficiency-bar');
+    const proficiencyLabel = document.getElementById('proficiency-label');
+
+    const labels = {
+        '': 'Select Level',
+        '1': 'Beginner',
+        '2': 'Intermediate',
+        '3': 'Advanced',
+        '4': 'Expert'
+    };
+
+    function updateProficiency() {
+        const value = proficiencySelect.value;
+        const width = value ? (value * 25) + '%' : '25%';
+        const label = labels[value] || 'Beginner';
+        
+        proficiencyBar.innerHTML = `<div style="background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); height: 100%; width: ${width}; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">${value ? (value * 25) + '%' : '0%'}</div>`;
+        proficiencyLabel.textContent = label;
+    }
+
+    proficiencySelect.addEventListener('change', updateProficiency);
+    updateProficiency(); // Initialize on page load
+</script>
+{% endblock %}

@@ -1,0 +1,343 @@
+{% extends 'base.html' %}
+
+{% block title %}About - My Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .about-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 600px;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    }
+    
+    .about-header h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .about-header p {
+        font-size: 1.3rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .about-section {
+        padding: 100px 0;
+    }
+    
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+        margin-bottom: 60px;
+    }
+    
+    .profile-image {
+        width: 100%;
+        max-width: 450px;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+        margin: 0 auto;
+        border: 4px solid white;
+    }
+    
+    .about-bio {
+        font-size: 1.1rem;
+        line-height: 1.9;
+        color: var(--gray-text);
+        margin-bottom: 2rem;
+    }
+    
+    .about-info {
+        display: grid;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        border-radius: 10px;
+        border-left: 4px solid var(--primary-color);
+        transition: var(--transition);
+    }
+    
+    .info-item:hover {
+        transform: translateX(8px);
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    }
+    
+    .info-item i {
+        font-size: 1.8rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        min-width: 40px;
+    }
+    
+    .info-item strong {
+        color: var(--dark-text);
+        display: block;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+    }
+    
+    .info-item a,
+    .info-item span {
+        color: var(--gray-text);
+        font-size: 1rem;
+    }
+    
+    .social-icons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2.5rem;
+    }
+    
+    .social-icons a {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 1.25rem;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .social-icons a:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+    }
+    
+    .download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        margin-top: 2rem;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        color: white;
+    }
+    
+    .skills-section {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        padding: 100px 0;
+    }
+    
+    .skills-category {
+        margin-bottom: 3rem;
+    }
+    
+    .skills-category h4 {
+        font-weight: 700;
+        margin-bottom: 2rem;
+        color: var(--dark-text);
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--border-color);
+        font-size: 1.3rem;
+    }
+    
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .skill-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        text-align: center;
+        transition: var(--transition);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-sm);
+    }
+    
+    .skill-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+    }
+    
+    .skill-card h5 {
+        margin-bottom: 1rem;
+        color: var(--dark-text);
+        font-size: 1.1rem;
+    }
+    
+    .skill-proficiency {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: white;
+    }
+    
+    .proficiency-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+    .proficiency-2 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .proficiency-3 { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .proficiency-4 { background: linear-gradient(135deg, #ec4899, #db2777); }
+    
+    @media (max-width: 768px) {
+        .about-content {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .skills-grid {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="about-header">
+    <div class="container">
+        <h1>About Me</h1>
+        <p>Passionate developer dedicated to excellence</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+        {% if about %}
+        <div class="about-content">
+            <div>
+                {% if about.profile_image %}
+                    <img src="{{ about.profile_image.url }}" alt="Profile" class="profile-image">
+                {% else %}
+                    <div style="width: 100%; max-width: 450px; height: 450px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 12px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 5rem; box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);">
+                        <i class="fas fa-user"></i>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div>
+                <h2 class="section-title" style="text-align: left;">{{ about.title }}</h2>
+                <p class="about-bio">{{ about.bio }}</p>
+                
+                <div class="about-info">
+                    {% if about.email %}
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <a href="mailto:{{ about.email }}">{{ about.email }}</a>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if about.phone %}
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <span>{{ about.phone }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if about.location %}
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Location</strong>
+                            <span>{{ about.location }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="social-icons">
+                    {% if about.github %}
+                    <a href="{{ about.github }}" target="_blank" rel="noopener noreferrer" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    {% endif %}
+                    {% if about.linkedin %}
+                    <a href="{{ about.linkedin }}" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    {% endif %}
+                    {% if about.twitter %}
+                    <a href="{{ about.twitter }}" target="_blank" rel="noopener noreferrer" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    {% endif %}
+                </div>
+                
+                {% if about.resume %}
+                <a href="{{ about.resume.url }}" download class="download-btn">
+                    <i class="fas fa-download"></i> Download Resume
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills-section">
+    <div class="container">
+        <h2 class="section-title">Skills & Expertise</h2>
+        
+        {% regroup skills by get_category_display as skills_by_category %}
+        {% for category_group in skills_by_category %}
+            <div class="skills-category">
+                <h4><i class="fas fa-layer-group"></i> {{ category_group.grouper }}</h4>
+                <div class="skills-grid">
+                    {% for skill in category_group.list %}
+                        <div class="skill-card">
+                            <h5>{{ skill.name }}</h5>
+                            <span class="skill-proficiency proficiency-{{ skill.proficiency }}">
+                                {{ skill.get_proficiency_display }}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Delete Skill - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-exclamation-triangle" style="color: #f87171;"></i>
+        Delete Skill
+    </h1>
+</div>
+
+<div class="admin-card" style="max-width: 500px; border-left: 4px solid #f87171;">
+    <div style="text-align: center; padding: 30px 0;">
+        <i class="fas fa-trash-alt" style="font-size: 64px; color: #f87171; margin-bottom: 20px; opacity: 0.7;"></i>
+        <h2 style="color: #1a202c; margin-bottom: 10px;">Are you sure?</h2>
+        <p style="color: #718096; margin-bottom: 30px;">This action cannot be undone. The skill "<strong>{{ skill.name }}</strong>" will be permanently deleted.</p>
+        
+        <div style="background: #fef2f2; border-radius: 8px; padding: 15px; margin-bottom: 30px; text-align: left;">
+            <p style="margin: 0; font-size: 14px; color: #7f1d1d;">
+                <strong>Skill Details:</strong>
+            </p>
+            <ul style="margin: 10px 0 0 0; padding-left: 20px; color: #7f1d1d; font-size: 14px;">
+                <li><strong>Name:</strong> {{ skill.name }}</li>
+                <li><strong>Category:</strong> {{ skill.category }}</li>
+                <li><strong>Proficiency:</strong> {{ skill.get_proficiency_display }}</li>
+            </ul>
+        </div>
+
+        <form method="POST" style="display: flex; gap: 10px; justify-content: center;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Yes, Delete Skill
+            </button>
+            <a href="{% url 'admin:skill_list' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

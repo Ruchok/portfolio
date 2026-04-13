@@ -1,0 +1,139 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Messages - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-envelope"></i>
+        Messages
+        {% if unread_count %}
+            <span style="background: #f87171; color: white; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin-left: 10px;">{{ unread_count }}</span>
+        {% endif %}
+    </h1>
+    <div>
+        {% if unread_count %}
+            <a href="{% url 'admin:message_list' %}?filter=unread" class="btn btn-secondary">
+                <i class="fas fa-envelope-open"></i>
+                Unread Only ({{ unread_count }})
+            </a>
+        {% endif %}
+        <a href="{% url 'admin:message_list' %}" class="btn btn-primary">
+            <i class="fas fa-list"></i>
+            All Messages
+        </a>
+    </div>
+</div>
+
+<!-- Search and Filter -->
+<div class="admin-card">
+    <form method="GET" style="display: grid; grid-template-columns: 1fr 1fr 150px; gap: 15px; align-items: end;">
+        <div class="form-group" style="margin: 0;">
+            <label>Search Messages</label>
+            <input type="text" name="search" placeholder="Search by name or email..." value="{{ search_query }}">
+        </div>
+        
+        <div class="form-group" style="margin: 0;">
+            <label>Filter</label>
+            <select name="filter">
+                <option value="">All Messages</option>
+                <option value="unread" {% if filter == 'unread' %}selected{% endif %}>Unread</option>
+                <option value="read" {% if filter == 'read' %}selected{% endif %}>Read</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fas fa-search"></i> Search
+        </button>
+    </form>
+</div>
+
+<!-- Messages Table -->
+{% if messages_list %}
+    <div class="admin-card">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 30px; text-align: center;">
+                        <i class="fas fa-envelope"></i>
+                    </th>
+                    <th>From</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for message in messages_list %}
+                    <tr style="{% if not message.is_read %}background: #f0f4ff;{% endif %}">
+                        <td style="text-align: center;">
+                            {% if not message.is_read %}
+                                <i class="fas fa-envelope" style="color: #667eea; font-weight: bold;"></i>
+                            {% else %}
+                                <i class="fas fa-envelope-open" style="color: #cbd5e0;"></i>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div>
+                                <strong style="{% if not message.is_read %}color: #667eea;{% endif %}">{{ message.name }}</strong>
+                                <br>
+                                <small style="color: #718096;">{{ message.email }}</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span style="{% if not message.is_read %}font-weight: 600;{% endif %}">{{ message.subject|truncatewords:5 }}</span>
+                        </td>
+                        <td>
+                            <span style="color: #718096; font-size: 13px;">{{ message.created_at|date:'M d, Y H:i' }}</span>
+                        </td>
+                        <td>
+                            <div style="display: flex; gap: 5px;">
+                                <a href="{% url 'admin:message_detail' message.pk %}" class="btn btn-sm btn-primary" title="View">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'admin:message_delete' message.pk %}" class="btn btn-sm btn-danger" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+            <div style="display: flex; justify-content: center; gap: 5px; margin-top: 20px; padding-top: 15px; border-top: 1px solid #e2e8f0;">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if filter %}&filter={{ filter }}{% endif %}" class="btn btn-sm btn-secondary">
+                        <i class="fas fa-angle-double-left"></i>
+                    </a>
+                    <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if filter %}&filter={{ filter }}{% endif %}" class="btn btn-sm btn-secondary">
+                        <i class="fas fa-angle-left"></i>
+                    </a>
+                {% endif %}
+
+                <span style="padding: 8px 12px; color: #718096; font-size: 14px;">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if filter %}&filter={{ filter }}{% endif %}" class="btn btn-sm btn-secondary">
+                        <i class="fas fa-angle-right"></i>
+                    </a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if filter %}&filter={{ filter }}{% endif %}" class="btn btn-sm btn-secondary">
+                        <i class="fas fa-angle-double-right"></i>
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+{% else %}
+    <div class="admin-card">
+        <div style="text-align: center; padding: 40px; color: #718096;">
+            <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 20px; display: block; opacity: 0.5;"></i>
+            <p>No messages found</p>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

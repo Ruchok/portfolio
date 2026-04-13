@@ -1,0 +1,126 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Dashboard - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-chart-line"></i>
+        Dashboard
+    </h1>
+    <div class="admin-user-menu">
+        <div class="admin-user-info">
+            <p class="admin-user-name">{{ request.user.first_name|default:request.user.username }}</p>
+            <p class="admin-user-role">Administrator</p>
+        </div>
+        <div class="admin-user-avatar">{{ request.user.first_name|first|default:request.user.username|first }}</div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="stats-grid">
+    <div class="stats-card" style="border-left-color: #667eea;">
+        <div class="stats-label">Total Services</div>
+        <div class="stats-value">{{ total_services }}</div>
+    </div>
+    <div class="stats-card" style="border-left-color: #10b981;">
+        <div class="stats-label">Featured Services</div>
+        <div class="stats-value">{{ featured_services }}</div>
+    </div>
+    <div class="stats-card" style="border-left-color: #f97316;">
+        <div class="stats-label">Total Skills</div>
+        <div class="stats-value">{{ total_skills }}</div>
+    </div>
+    <div class="stats-card" style="border-left-color: #ef4444;">
+        <div class="stats-label">Unread Messages</div>
+        <div class="stats-value">{{ unread_messages }}</div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+    <!-- Recent Services -->
+    <div class="admin-card">
+        <div class="admin-card-title">
+            <i class="fas fa-briefcase"></i>
+            Recent Services
+        </div>
+        {% if recent_services %}
+            <div style="max-height: 400px; overflow-y: auto;">
+                {% for service in recent_services %}
+                    <div style="padding: 15px; border-bottom: 1px solid #f0f4f8; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-weight: 600; color: #2d3748;">{{ service.title }}</div>
+                            <div style="font-size: 12px; color: #718096; margin-top: 5px;">
+                                Created {{ service.created_at|date:"M d, Y" }}
+                            </div>
+                        </div>
+                        <a href="{% url 'admin:service_edit' service.pk %}" class="btn btn-sm btn-primary">Edit</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="text-align: center; color: #718096; padding: 20px;">No services yet</p>
+        {% endif %}
+        <a href="{% url 'admin:services_list' %}" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 15px;">
+            View All Services
+        </a>
+    </div>
+
+    <!-- Recent Messages -->
+    <div class="admin-card">
+        <div class="admin-card-title">
+            <i class="fas fa-envelope"></i>
+            Recent Messages
+        </div>
+        {% if recent_messages %}
+            <div style="max-height: 400px; overflow-y: auto;">
+                {% for message in recent_messages %}
+                    <div style="padding: 15px; border-bottom: 1px solid #f0f4f8;">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; color: #2d3748;">{{ message.name }}</div>
+                                <div style="font-size: 12px; color: #718096; margin: 5px 0;">{{ message.email }}</div>
+                                <div style="font-size: 13px; color: #2d3748;">{{ message.subject|truncatewords:8 }}</div>
+                            </div>
+                            {% if not message.is_read %}
+                                <span class="badge badge-warning">New</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="text-align: center; color: #718096; padding: 20px;">No messages</p>
+        {% endif %}
+        <a href="{% url 'admin:messages_list' %}" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 15px;">
+            View All Messages
+        </a>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="admin-card" style="margin-top: 30px;">
+    <div class="admin-card-title">
+        <i class="fas fa-bolt"></i>
+        Quick Actions
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+        <a href="{% url 'admin:service_create' %}" class="btn btn-primary" style="justify-content: center;">
+            <i class="fas fa-plus"></i>
+            New Service
+        </a>
+        <a href="{% url 'admin:skill_create' %}" class="btn btn-primary" style="justify-content: center;">
+            <i class="fas fa-plus"></i>
+            Add Skill
+        </a>
+        <a href="{% url 'admin:about_edit' %}" class="btn btn-primary" style="justify-content: center;">
+            <i class="fas fa-edit"></i>
+            Edit Profile
+        </a>
+        <a href="{% url 'admin:messages_list' %}" class="btn btn-primary" style="justify-content: center;">
+            <i class="fas fa-envelope"></i>
+            Messages
+        </a>
+    </div>
+</div>
+{% endblock %}

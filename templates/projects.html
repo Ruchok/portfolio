@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Services - My Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .projects-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .projects-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    
+    .projects-header h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .projects-header p {
+        font-size: 1.3rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .projects-section {
+        padding: 40px 0;
+    }
+    
+    .no-projects {
+        text-align: center;
+        padding: 100px 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="projects-header">
+    <div class="container">
+        <h1>My Services</h1>
+        <p>Comprehensive solutions tailored to your needs</p>
+    </div>
+</section>
+
+<section class="projects-section section-padding">
+    <div class="container">
+        {% if services %}
+            <div class="row g-4">
+                {% for service in services %}
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-image">
+                            {% if service.image %}
+                            <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                            {% else %}
+                            <i class="fas fa-briefcase"></i>
+                            {% endif %}
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">{{ service.title }}</h3>
+                            <p class="service-description">{{ service.description }}</p>
+                            
+                            {% if service.technologies %}
+                            <div class="tech-badges">
+                                {% for tech in service.technologies.split:',' %}
+                                <span class="tech-badge">{{ tech|trim }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            
+                            <div class="service-links">
+                                <a href="{% url 'service_detail' service.id %}" class="btn-view">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                                {% if service.github_url %}
+                                <a href="{{ service.github_url }}" target="_blank" rel="noopener noreferrer" class="btn-github">
+                                    <i class="fab fa-github"></i> Repository
+                                </a>
+                                {% endif %}
+                                {% if service.project_url %}
+                                <a href="{{ service.project_url }}" target="_blank" rel="noopener noreferrer" class="btn-live">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Services Yet</h3>
+                <p>Check back soon for available services!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Django runtime files
+db.sqlite3
+*.sqlite3
+media/
+
+# Environment and local settings
+.env
+.env.*
+local_settings.py
+
+# Logs and test artifacts
+*.log
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE and OS files
+.DS_Store
+Thumbs.db
+.idea/
+
+# VS Code workspace state
+.vscode/

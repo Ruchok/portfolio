@@ -1,0 +1,107 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Skills - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-star"></i>
+        Skills Management
+    </h1>
+    <a href="{% url 'admin:skill_create' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Add Skill
+    </a>
+</div>
+
+<!-- Search and Filter -->
+<div class="admin-card">
+    <form method="GET" style="display: grid; grid-template-columns: 1fr 1fr 150px; gap: 15px; align-items: end;">
+        <div class="form-group" style="margin: 0;">
+            <label>Search Skills</label>
+            <input type="text" name="search" placeholder="Search by skill name..." value="{{ search_query }}">
+        </div>
+        
+        <div class="form-group" style="margin: 0;">
+            <label>Filter by Category</label>
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for value, label in category_choices %}
+                    <option value="{{ value }}" {% if category_filter == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fas fa-search"></i> Search
+        </button>
+    </form>
+</div>
+
+<!-- Skills by Category -->
+{% if categories %}
+    {% for category, skills_list in categories.items %}
+        <div class="admin-card">
+            <div class="admin-card-title">
+                <i class="fas fa-folder"></i>
+                {{ category }} ({{ skills_list|length }})
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Skill Name</th>
+                        <th>Proficiency</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for skill in skills_list %}
+                        <tr>
+                            <td>
+                                <strong>{{ skill.name }}</strong>
+                            </td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="background: #e5e7eb; border-radius: 4px; overflow: hidden; width: 150px; height: 20px;">
+                                        {% if skill.proficiency == 1 %}
+                                            <div style="background: #fbbf24; height: 100%; width: 25%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: bold;">Beginner</div>
+                                        {% elif skill.proficiency == 2 %}
+                                            <div style="background: #3b82f6; height: 100%; width: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: bold;">Intermediate</div>
+                                        {% elif skill.proficiency == 3 %}
+                                            <div style="background: #667eea; height: 100%; width: 75%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: bold;">Advanced</div>
+                                        {% elif skill.proficiency == 4 %}
+                                            <div style="background: #764ba2; height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: bold;">Expert</div>
+                                        {% endif %}
+                                    </div>
+                                    <span style="font-size: 13px; color: #718096;">{{ skill.get_proficiency_display }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 5px;">
+                                    <a href="{% url 'admin:skill_edit' skill.pk %}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="{% url 'admin:skill_delete' skill.pk %}" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="admin-card">
+        <div style="text-align: center; padding: 40px; color: #718096;">
+            <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 20px; display: block; opacity: 0.5;"></i>
+            <p>No skills found</p>
+            <a href="{% url 'admin:skill_create' %}" class="btn btn-primary" style="margin-top: 20px;">
+                <i class="fas fa-plus"></i> Add First Skill
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

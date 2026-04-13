@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - My Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .hero {
+        padding: 130px 0 110px;
+    }
+
+    .hero-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
+        gap: 2rem;
+        align-items: center;
+        text-align: left;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-copy {
+        max-width: 780px;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.5rem 0.9rem;
+        margin-bottom: 1.25rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.9rem;
+        letter-spacing: 0.02em;
+        backdrop-filter: blur(10px);
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(3rem, 6vw, 5.2rem);
+        line-height: 0.96;
+        margin-bottom: 1.1rem;
+    }
+
+    .hero-subtitle {
+        max-width: 42rem;
+        font-size: 1.15rem;
+        opacity: 0.92;
+        margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        max-width: 520px;
+    }
+
+    .hero-stat {
+        padding: 1rem 1.1rem;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 18px 40px rgba(17, 24, 39, 0.12);
+    }
+
+    .hero-stat strong {
+        display: block;
+        font-size: 1.45rem;
+        line-height: 1;
+        margin-bottom: 0.35rem;
+    }
+
+    .hero-stat span {
+        font-size: 0.86rem;
+        opacity: 0.8;
+    }
+
+    .hero-panel {
+        position: relative;
+        padding: 1.4rem;
+    }
+
+    .hero-card {
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 22px 60px rgba(17, 24, 39, 0.18);
+        padding: 1.4rem;
+    }
+
+    .hero-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        gap: 1rem;
+    }
+
+    .hero-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+        display: grid;
+        place-items: center;
+        color: #667eea;
+        font-size: 1.5rem;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
+    }
+
+    .hero-card h3 {
+        margin-bottom: 0.35rem;
+        color: #fff;
+        font-size: 1.45rem;
+    }
+
+    .hero-card p {
+        color: rgba(255,255,255,0.84);
+        margin-bottom: 1rem;
+    }
+
+    .hero-mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .mini-pill {
+        padding: 0.9rem 1rem;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.14);
+        color: #fff;
+    }
+
+    .mini-pill strong {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .mini-pill span {
+        font-size: 0.84rem;
+        color: rgba(255,255,255,0.78);
+    }
+
+    .featured-projects {
+        padding-top: 96px;
+    }
+
+    @media (max-width: 992px) {
+        .hero-shell {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .hero-copy {
+            margin: 0 auto;
+        }
+
+        .hero-actions {
+            justify-content: center;
+        }
+
+        .hero-stats {
+            margin: 0 auto;
+        }
+
+        .hero-panel {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-stats,
+        .hero-mini-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero {
+            padding: 110px 0 88px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-shell">
+        <div class="hero-copy">
+            <div class="hero-badge">
+                <i class="fas fa-sparkles"></i>
+                Modern portfolio with motion and clarity
+            </div>
+            <h1>Hasnain Tafsir Chowdhury</h1>
+            <p class="hero-subtitle">Building clean, animated, and practical digital experiences with modern web technologies.</p>
+            <div class="hero-actions">
+                <a href="{% url 'services' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-arrow-right"></i> Explore My Services
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-envelope"></i> Get in Touch
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <strong>{{ featured_services|length|default:0 }}+</strong>
+                    <span>Featured services</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>{{ skills|length|default:0 }}+</strong>
+                    <span>Skills highlighted</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>2026</strong>
+                    <span>Fresh redesign</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-panel">
+            <div class="hero-card">
+                <div class="hero-card-top">
+                    <div>
+                        <h3>Animated front page</h3>
+                        <p>Glass layers, floating motion, and a cleaner content hierarchy.</p>
+                    </div>
+                    <div class="hero-avatar">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+                <div class="hero-mini-grid">
+                    <div class="mini-pill">
+                        <strong>Motion-first UI</strong>
+                        <span>Scroll reveal and ambient background</span>
+                    </div>
+                    <div class="mini-pill">
+                        <strong>Cleaner layout</strong>
+                        <span>Better spacing and stronger focus</span>
+                    </div>
+                    <div class="mini-pill">
+                        <strong>Interactive hover</strong>
+                        <span>Buttons and cards respond naturally</span>
+                    </div>
+                    <div class="mini-pill">
+                        <strong>Mobile friendly</strong>
+                        <span>Responsive grid adapts on smaller screens</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Services -->
+{% if featured_services %}
+<section class="featured-projects section-padding">
+    <div class="container">
+        <h2 class="section-title">Featured Services</h2>
+        <p class="section-subtitle">Showcase of my best work and services</p>
+        
+        <div class="row g-4">
+            {% for service in featured_services %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card">
+                    <div class="service-image">
+                        {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                        {% else %}
+                        <i class="fas fa-briefcase"></i>
+                        {% endif %}
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">{{ service.title }}</h3>
+                        <p class="service-description">{{ service.description|truncatewords:20 }}</p>
+                        <a href="{% url 'service_detail' service.id %}" class="btn btn-sm btn-outline-primary">
+                            View Details <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'services' %}" class="btn btn-primary btn-lg">
+                View All Services <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Skills Section -->
+{% if skills %}
+<section class="skills-section section-padding">
+    <div class="container">
+        <h2 class="section-title">My Expertise</h2>
+        <p class="section-subtitle">Technologies and skills I work with</p>
+        
+        <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-item">
+                <i class="fas fa-code-branch"></i>
+                <h5>{{ skill.name }}</h5>
+                <p class="skill-proficiency">{{ skill.category }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'about' %}" class="btn btn-primary btn-lg">
+                Learn More About Me <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="section-padding" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));">
+    <div class="container text-center">
+        <h2 class="section-title">Ready to Work Together?</h2>
+        <p class="section-subtitle" style="margin-bottom: 2rem;">
+            Let's create something amazing. Get in touch with me today!
+        </p>
+        <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+            <i class="fas fa-paper-plane"></i> Start a Project
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Delete Message - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-exclamation-triangle" style="color: #f87171;"></i>
+        Delete Message
+    </h1>
+</div>
+
+<div class="admin-card" style="max-width: 600px;">
+    <div style="text-align: center; padding: 30px 0;">
+        <i class="fas fa-trash-alt" style="font-size: 64px; color: #f87171; margin-bottom: 20px; opacity: 0.7;"></i>
+        <h2 style="color: #1a202c; margin-bottom: 10px;">Are you sure?</h2>
+        <p style="color: #718096; margin-bottom: 30px;">This action cannot be undone. The message from <strong>{{ message.name }}</strong> will be permanently deleted.</p>
+        
+        <div style="background: #fef2f2; border-radius: 8px; padding: 20px; margin-bottom: 30px; text-align: left;">
+            <p style="margin: 0 0 15px 0; font-size: 14px; color: #7f1d1d;">
+                <strong>Message Details:</strong>
+            </p>
+            <div style="background: white; border-radius: 6px; padding: 15px; margin-bottom: 10px;">
+                <p style="margin: 0 0 8px 0; color: #1a202c;"><strong>From:</strong> {{ message.name }}</p>
+                <p style="margin: 0 0 8px 0; color: #1a202c;"><strong>Email:</strong> {{ message.email }}</p>
+                <p style="margin: 0 0 8px 0; color: #1a202c;"><strong>Subject:</strong> {{ message.subject }}</p>
+                <p style="margin: 0; color: #718096; font-size: 13px;"><strong>Received:</strong> {{ message.created_at|date:'M d, Y H:i' }}</p>
+            </div>
+            <div style="background: white; border-radius: 6px; padding: 15px;">
+                <p style="margin: 0 0 8px 0; color: #718096; font-size: 12px; text-transform: uppercase;"><strong>Message Preview:</strong></p>
+                <p style="margin: 0; color: #2d3748; font-size: 13px; line-height: 1.5;">
+                    {{ message.message|truncatewords:30 }}
+                </p>
+            </div>
+        </div>
+
+        <form method="POST" style="display: flex; gap: 10px; justify-content: center;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Yes, Delete Message
+            </button>
+            <a href="{% url 'admin:message_detail' message.pk %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

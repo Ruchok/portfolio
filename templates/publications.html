@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}Publications - My Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .page-header::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    
+    .page-header h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .page-header p {
+        font-size: 1.3rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .publications-section {
+        padding: 100px 0;
+    }
+
+    .publication-list {
+        display: grid;
+        gap: 1.75rem;
+        padding-bottom: 40px;
+    }
+
+    .publication-card {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        border-left: 5px solid var(--primary-color);
+        transition: var(--transition);
+        border: 1px solid var(--border-color);
+        border-left: 5px solid var(--primary-color);
+    }
+
+    .publication-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .publication-card h4 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--dark-text);
+    }
+
+    .publication-meta {
+        color: var(--gray-text);
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .publication-meta strong {
+        color: var(--dark-text);
+        font-weight: 600;
+    }
+
+    .publication-card p {
+        color: var(--gray-text);
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+
+    .publication-card .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    }
+
+    .publication-card .btn:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 100px 20px;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    .empty-state h3 {
+        color: var(--dark-text);
+        margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+        color: var(--gray-text);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Publications</h1>
+        <p>Research, articles, and journals I've contributed to</p>
+    </div>
+</section>
+
+<section class="publications-section">
+    <div class="container">
+        {% if publications %}
+        <div class="publication-list">
+            {% for publication in publications %}
+            <article class="publication-card">
+                <h4>{{ publication.title }}</h4>
+                <div class="publication-meta">
+                    {% if publication.authors %}
+                    <div><strong>Authors:</strong> {{ publication.authors }}</div>
+                    {% endif %}
+                    {% if publication.journal %}
+                    <div><strong>Journal:</strong> {{ publication.journal }}</div>
+                    {% endif %}
+                    {% if publication.publication_date %}
+                    <div><strong>Published:</strong> {{ publication.publication_date|date:"F d, Y" }}</div>
+                    {% endif %}
+                </div>
+                {% if publication.abstract %}
+                <p>{{ publication.abstract }}</p>
+                {% endif %}
+                {% if publication.link %}
+                <a href="{{ publication.link }}" target="_blank" rel="noopener noreferrer" class="btn">
+                    <i class="fas fa-external-link-alt"></i> Read Publication
+                </a>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-book"></i>
+            <h3>No Publications Yet</h3>
+            <p>Research and publication records will appear here soon.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

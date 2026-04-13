@@ -1,0 +1,107 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}{{ action }} Service - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-edit"></i>
+        {{ action }} Service
+    </h1>
+</div>
+
+<div class="admin-card">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+            <!-- Left Column -->
+            <div>
+                <div class="form-group">
+                    <label for="title">
+                        <i class="fas fa-heading"></i> Service Title *
+                    </label>
+                    <input type="text" id="title" name="title" required placeholder="e.g., Web Development Service" value="{{ service.title|default:'' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">
+                        <i class="fas fa-align-left"></i> Description *
+                    </label>
+                    <textarea id="description" name="description" required placeholder="Describe your service...">{{ service.description|default:'' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="technologies">
+                        <i class="fas fa-code"></i> Technologies (Comma Separated) *
+                    </label>
+                    <input type="text" id="technologies" name="technologies" required placeholder="Django, React, MySQL, Bootstrap" value="{{ service.technologies|default:'' }}">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="project_url">
+                            <i class="fas fa-globe"></i> Service URL
+                        </label>
+                        <input type="url" id="project_url" name="project_url" placeholder="https://example.com" value="{{ service.project_url|default:'' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="github_url">
+                            <i class="fab fa-github"></i> GitHub URL
+                        </label>
+                        <input type="url" id="github_url" name="github_url" placeholder="https://github.com/..." value="{{ service.github_url|default:'' }}">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <div class="form-group">
+                    <label for="image">
+                        <i class="fas fa-image"></i> Service Image
+                    </label>
+                    {% if service.image %}
+                        <div style="margin-bottom: 15px;">
+                            <img src="{{ service.image.url }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 10px;">
+                            <small style="color: #718096;">Current image</small>
+                        </div>
+                    {% endif %}
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <small style="color: #718096;">JPG, PNG max 5MB</small>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 0; cursor: pointer;">
+                        <input type="checkbox" name="is_featured" {% if service.is_featured %}checked{% endif %} style="width: auto;">
+                        <span><i class="fas fa-star"></i> Mark as Featured</span>
+                    </label>
+                    <small style="color: #718096; display: block; margin-top: 5px;">Featured services appear on home page</small>
+                </div>
+
+                <div style="background: #f3f4f6; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                    <div style="font-weight: 600; margin-bottom: 10px; color: #2d3748;">
+                        <i class="fas fa-info-circle"></i> Info
+                    </div>
+                    <ul style="margin: 0; padding-left: 20px; color: #718096; font-size: 14px;">
+                        <li>Title and description are required</li>
+                        <li>Add multiple technologies separated by commas</li>
+                        <li>Include service URL or GitHub link for external links</li>
+                        <li>Feature your best services on the home page</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div style="display: flex; gap: 10px; margin-top: 30px; border-top: 1px solid #f0f4f8; padding-top: 20px;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Service
+            </button>
+            <a href="{% url 'admin:services_list' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

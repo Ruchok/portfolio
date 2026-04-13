@@ -1,0 +1,125 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Services - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-briefcase"></i>
+        Services Management
+    </h1>
+    <a href="{% url 'admin:service_create' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Add Service
+    </a>
+</div>
+
+<!-- Search and Filter -->
+<div class="admin-card">
+    <form method="GET" style="display: grid; grid-template-columns: 1fr 1fr 150px; gap: 15px; align-items: end;">
+        <div class="form-group" style="margin: 0;">
+            <label>Search Services</label>
+            <input type="text" name="search" placeholder="Search by title, description..." value="{{ search_query }}">
+        </div>
+        
+        <div class="form-group" style="margin: 0;">
+            <label>Filter by Status</label>
+            <select name="featured">
+                <option value="">All Services</option>
+                <option value="true" {% if featured_filter == 'true' %}selected{% endif %}>Featured Only</option>
+                <option value="false" {% if featured_filter == 'false' %}selected{% endif %}>Regular Only</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fas fa-search"></i> Search
+        </button>
+    </form>
+</div>
+
+<!-- Services Table -->
+<div class="admin-card">
+    <div class="admin-card-title">
+        <i class="fas fa-list"></i>
+        Services ({{ total_count }})
+    </div>
+    
+    {% if services %}
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Technologies</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                    <tr>
+                        <td>
+                            <strong>{{ service.title }}</strong><br>
+                            <small style="color: #718096;">{{ service.description|truncatewords:10 }}</small>
+                        </td>
+                        <td>
+                            {% for tech in service.technologies.split:',' %}
+                                <span class="badge badge-info" style="display: inline-block; margin-right: 5px;">{{ tech|trim }}</span>
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% if service.is_featured %}
+                                <span class="badge badge-success">⭐ Featured</span>
+                            {% else %}
+                                <span class="badge badge-info">Regular</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ service.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <div style="display: flex; gap: 5px;">
+                                <a href="{% url 'admin:service_edit' service.pk %}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'admin:service_delete' service.pk %}" class="btn btn-sm btn-danger">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Pagination -->
+        {% if services.has_other_pages %}
+            <div class="pagination">
+                {% if services.has_previous %}
+                    <a href="?page=1">First</a>
+                    <a href="?page={{ services.previous_page_number }}">Previous</a>
+                {% endif %}
+
+                {% for num in services.paginator.page_range %}
+                    {% if services.number == num %}
+                        <span class="current">{{ num }}</span>
+                    {% elif num > services.number|add:'-3' and num < services.number|add:'3' %}
+                        <a href="?page={{ num }}">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if services.has_next %}
+                    <a href="?page={{ services.next_page_number }}">Next</a>
+                    <a href="?page={{ services.paginator.num_pages }}">Last</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        <div style="text-align: center; padding: 40px; color: #718096;">
+            <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 20px; display: block; opacity: 0.5;"></i>
+            <p>No services found</p>
+            <a href="{% url 'admin:service_create' %}" class="btn btn-primary" style="margin-top: 20px;">
+                <i class="fas fa-plus"></i> Create First Service
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

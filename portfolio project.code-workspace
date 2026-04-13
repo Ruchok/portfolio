@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "portfolio project",
+			"path": "."
+		},
+		{
+			"name": "Publication ui design",
+			"path": "../Publication ui design"
+		}
+	],
+	"settings": {}
+}

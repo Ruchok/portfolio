@@ -1,0 +1,45 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Delete Service - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>
+        <i class="fas fa-trash"></i>
+        Delete Service
+    </h1>
+</div>
+
+<div class="admin-card" style="max-width: 500px; margin: 0 auto;">
+    <div style="text-align: center; padding: 40px 20px;">
+        <div style="width: 80px; height: 80px; background: #fee2e2; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 40px; color: #991b1b;"></i>
+        </div>
+
+        <h2 style="color: #2d3748; margin-bottom: 10px;">Are you sure?</h2>
+        <p style="color: #718096; margin-bottom: 20px;">
+            This action cannot be undone. You are about to delete:
+        </p>
+
+        <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ef4444;">
+            <div style="font-weight: 600; color: #2d3748; margin-bottom: 5px;">
+                {{ service.title }}
+            </div>
+            <div style="font-size: 14px; color: #718096;">
+                Created {{ service.created_at|date:"M d, Y" }}
+            </div>
+        </div>
+
+        <form method="POST" style="margin-top: 30px;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" style="width: 100%; justify-content: center;">
+                <i class="fas fa-trash"></i> Yes, Delete Service
+            </button>
+        </form>
+
+        <a href="{% url 'admin:services_list' %}" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-top: 10px;">
+            <i class="fas fa-times"></i> Cancel
+        </a>
+    </div>
+</div>
+{% endblock %}
